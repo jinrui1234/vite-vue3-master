@@ -51,6 +51,7 @@ import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import { marked } from 'marked'
 import { useWatermark } from '@/utils/waterMark'
 import { PROMPT_PROP } from '../config'
+import { deleteLastChar } from '@/utils/util'
 import { getReportPromptAjax } from '@/api/home'
 
 import LabelWrap from '../component/LabelWrap.vue'
