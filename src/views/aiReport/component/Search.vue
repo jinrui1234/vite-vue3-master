@@ -4,7 +4,12 @@
       <img class="robot-icon" src="@/assets/img/report/robot-icon.png" />
     </div>
     <div class="right-wrap">
-      <el-input type="textarea" placeholder="请输入您关注的舆情主题或者事件描述，可以输入文本、链接" v-model="dataMap.textareaValue" />
+      <el-input
+        type="textarea"
+        placeholder="请输入您关注的舆情主题或者事件描述，可以输入文本、链接"
+        v-model="dataMap.textareaValue"
+        @keydown="handleEnterKey"
+      />
       <div class="btn" @click="() => getCountClick()">
         <img src="@/assets/img/report/submit-icon.png" alt="" />
         <span>提交</span>
@@ -20,7 +25,7 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
 import { Message } from '@/utils/message'
-import { isLink } from '@/utils/util'
+import { isLink, deleteLineBreak } from '@/utils/util'
 import { geSearchListAjax } from '@/api/home'
 import { getCountAjax } from '@/api/auth'
 import { getReportPromptAjax } from '@/api/home'
@@ -45,6 +50,14 @@ const modeClick = (id: string) => {
   dataMap.currentMode = id
 }
 
+// 处理 Enter 键事件
+const handleEnterKey = (event: KeyboardEvent) => {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault()
+    getCountClick()
+  }
+}
+
 // 提交之前，先验证有无次数
 const getCountClick = (value?: string) => {
   getCountAjax()
@@ -67,7 +80,8 @@ const getCountClick = (value?: string) => {
 
 // 提交
 const handleSubmit = (value: string) => {
-  const text = value?.replace(/\r?\n|\r/g, '\\n')
+  // 删除换行符
+  const text = deleteLineBreak(value)
   if (!text) {
     Message('warning', '请输入您关注的舆情主题或者事件描述')
     return

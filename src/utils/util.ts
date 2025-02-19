@@ -164,6 +164,21 @@ export const isMobile = () => {
   return mobileFlag
 }
 
+/**
+ * 删除字符串中的换行符并将其转换为可见的换行符表示
+ * 此函数旨在处理字符串输入，移除其中的换行符（包括Unix和Windows系统中的换行符），
+ * 并将它们替换为可见的换行符表示（'\\n'），以便于日志记录、显示或其他需要以文本形式
+ * 表示换行符的场景
+ * @param str 输入的字符串，可能包含换行符
+ * @returns 返回移除换行符后的字符串，换行符被替换为'\\n'
+ */
+export const deleteLineBreak = (str: string) => {
+  // 检查输入字符串是否为空，为空则直接返回空字符串
+  if (!str) return ''
+  // 使用正则表达式匹配所有的换行符，并将其替换为'\\n'
+  return str.replace(/\r?\n|\r/g, '\\n')
+}
+
 // 删除字符串最后一位
 export const deleteLastChar = (str: string) => {
   if (!str) return ''
