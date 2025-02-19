@@ -36,8 +36,9 @@
 <script setup lang="ts">
 import { reactive, watch, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { getStorage, clearStorage } from '@/utils/localStorage'
+import { clearStorage } from '@/utils/localStorage'
 import { Message } from '@/utils/message'
+import { isExistence } from '@/utils/tokenIsExistence'
 import eventBus from '@/utils/mitt'
 import { loginOutAjax } from '@/api/auth'
 import useUserStore from '@/store/user'
@@ -125,7 +126,7 @@ const transformToUrl = (url: string, label?: string) => {
 
 //页面跳转
 const jumpPage = (name: string, label?: string) => {
-  if (!tokenIsExistence()) return
+  if (!isExistence()) return
   // 新对话
   if (name === 'AiReport' && route.name === 'AiReport') {
     eventBus.emit('reportStop')
@@ -144,18 +145,6 @@ const jumpPage = (name: string, label?: string) => {
       name: 'AiReport',
     })
   }
-}
-
-// 检查token是否存在
-const tokenIsExistence = () => {
-  const refresh_token = getStorage('refresh_token')
-  if (!refresh_token) {
-    userStore.resetUserInfo()
-    clearStorage()
-    eventBus.emit('loginHandle')
-    return false
-  }
-  return true
 }
 
 watch(

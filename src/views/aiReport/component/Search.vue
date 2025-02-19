@@ -4,27 +4,15 @@
       <img class="robot-icon" src="@/assets/img/report/robot-icon.png" />
     </div>
     <div class="right-wrap">
-      <div class="tool-wrap">
-        <!-- 模版列表 -->
-        <TypeList />
-      </div>
-      <el-input
-        type="textarea"
-        placeholder="请输入您关注的舆情主题或者事件描述，可以输入文本、链接"
-        v-model.trim="dataMap.textareaValue"
-        @keyup.enter="() => getCountClick()"
-      />
+      <el-input type="textarea" placeholder="请输入您关注的舆情主题或者事件描述，可以输入文本、链接" v-model="dataMap.textareaValue" />
       <div class="btn" @click="() => getCountClick()">
         <img src="@/assets/img/report/submit-icon.png" alt="" />
         <span>提交</span>
       </div>
-    </div>
-    <!-- 模式列表 -->
-    <div class="mode-wrap">
-      <div :class="['mode-item', dataMap.currentMode === el.id ? 'active' : '']" v-for="el of MODE_LIST" :key="el.id" @click="modeClick(el.id)">
-        <img :src="transformToUrl(el.icon, el.id)" alt="" />
-        <span>{{ el.name }}</span>
-      </div>
+      <!--模版列表 -->
+      <ModeList :modeId="dataMap.currentMode" @selectMode="modeClick" />
+      <!-- pdf列表 -->
+      <PdfList :modeId="dataMap.currentMode" />
     </div>
   </div>
 </template>
@@ -36,10 +24,9 @@ import { isLink } from '@/utils/util'
 import { geSearchListAjax } from '@/api/home'
 import { getCountAjax } from '@/api/auth'
 import { getReportPromptAjax } from '@/api/home'
-import { MODE_LIST } from '../config'
 
-import TypeList from './TypeList.vue'
-
+import ModeList from './ModeList.vue'
+import PdfList from './PdfList.vue'
 const emit = defineEmits(['submit', 'start'])
 defineProps({
   stopStatus: {
@@ -68,7 +55,7 @@ const getCountClick = (value?: string) => {
           Message('error', '暂无使用次数，请联系管理员')
           return
         }
-        handleSubmit(value)
+        handleSubmit(value || dataMap.textareaValue?.trim())
       } else {
         Message('error', msg)
       }
@@ -79,8 +66,8 @@ const getCountClick = (value?: string) => {
 }
 
 // 提交
-const handleSubmit = (value?: string) => {
-  const text = value || dataMap.textareaValue?.trim()
+const handleSubmit = (value: string) => {
+  const text = value?.replace(/\r?\n|\r/g, '\\n')
   if (!text) {
     Message('warning', '请输入您关注的舆情主题或者事件描述')
     return
@@ -138,6 +125,17 @@ const getTitleClick = async (url: string) => {
 const getList = async (text: string, url: string) => {
   emit('start', text)
   let firstItem: any = {}
+  // 周报模版
+  if (dataMap.currentMode === 'zhoubao') {
+    emit('submit', {
+      keyWord: text,
+      url,
+      selectType: dataMap.currentMode,
+      reportMode: '3',
+    })
+    dataMap.textareaValue = ''
+    return
+  }
   try {
     const res: any = await geSearchListAjax(text)
     const { list, channel_rate } = JSON.parse(JSON.stringify(res?.data || {}))
@@ -194,12 +192,6 @@ const getList = async (text: string, url: string) => {
   }
 }
 
-// 图片路径转换
-const transformToUrl = (url: string, id?: string) => {
-  const icon = dataMap.currentMode === id ? url + '-s' : url
-  return new URL(`../../../assets/img/report/${icon}.png`, import.meta.url).href
-}
-
 defineExpose({
   getCountClick,
 })
@@ -237,13 +229,12 @@ defineExpose({
   background: #fff;
   border-top-right-radius: 12px;
   border-bottom-right-radius: 12px;
-
-  .tool-wrap {
+  &::before {
+    content: '';
+    width: 100%;
     height: 32px;
-    padding: 0px 15px;
     border-bottom: 1px solid #d8d8d8;
-    display: flex;
-    justify-content: flex-end;
+    display: block;
   }
 
   :deep(.el-textarea__inner) {
@@ -282,42 +273,6 @@ defineExpose({
       margin-top: 1px;
       margin-right: 6px;
     }
-  }
-}
-
-.mode-wrap {
-  display: flex;
-  position: absolute;
-  top: -46px;
-  left: 60px;
-  .mode-item {
-    height: 34px;
-    border-radius: 10px;
-    background: #ffffff;
-    padding: 0px 15px;
-    color: #3d3d3d;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    &.active {
-      background: linear-gradient(114deg, #9482f8 14%, #4277f3 88%);
-      color: #fff;
-    }
-    img {
-      width: 24px;
-      height: 24px;
-    }
-    span {
-      font-family: Microsoft YaHei;
-      font-size: 15px;
-      line-height: 22px;
-
-      margin-left: 4px;
-    }
-  }
-  .mode-item + .mode-item {
-    margin-left: 12px;
   }
 }
 </style>

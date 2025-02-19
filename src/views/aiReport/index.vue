@@ -7,10 +7,17 @@
       <Search ref="searchRef" @submit="onSubmit" @start="onStart" v-show="!dataMap.keyWord" />
 
       <div class="report-wrap" v-if="dataMap.keyWord">
-        <div class="title">{{ `【${dataMap.keyWord}舆情报告】` }}</div>
+        <div class="title">{{ `【${dataMap.keyWord}${titleSuffix}】` }}</div>
         <ReportDoor />
+
+        <!-- 常规报告 -->
         <Report ref="reportRef" v-if="dataMap.reportMode === '1'" :isStop="dataMap.isStop" @statusOperate="statusOperateClick" />
+
+        <!-- 纯文本报告 -->
         <PureReport ref="pureReportRef" v-if="dataMap.reportMode === '2'" :isStop="dataMap.isStop" @statusOperate="statusOperateClick" />
+
+        <!-- 周报 -->
+        <WeekReport ref="weekReportRef" v-if="dataMap.reportMode === '3'" :isStop="dataMap.isStop" @statusOperate="statusOperateClick" />
       </div>
     </div>
 
@@ -49,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, nextTick, watch, onMounted, onBeforeUnmount } from 'vue'
+import { reactive, ref, nextTick, watch, onMounted, onBeforeUnmount, computed } from 'vue'
 import eventBus from '@/utils/mitt'
 import { useRouter } from 'vue-router'
 import { Message } from '@/utils/message'
@@ -67,24 +74,31 @@ import FooterBar from '@/component/FooterBar.vue'
 
 import Report from './mode/Report.vue'
 import PureReport from './mode/PureReport.vue'
+import WeekReport from './mode/WeekReport.vue'
 
 const router = useRouter()
 
 const reportRef = ref(null)
 const pureReportRef = ref(null)
+const weekReportRef = ref(null)
 
 const searchRef = ref(null)
 const timer = ref(null)
 
 const dataMap = reactive({
   keyWord: '',
-  reportMode: '', // 1-公共模版 2-大模型模版
+  reportMode: '', // 1-公共模版 2-大模型模版 3-周报
 
   saveId: '',
 
   loading: false,
   isStop: true,
   downloadLoading: false,
+})
+
+// 标题后缀
+const titleSuffix = computed(() => {
+  return dataMap.reportMode === '3' ? '周报' : '舆情报告'
 })
 
 // 开始搜索
@@ -99,7 +113,13 @@ const onSubmit = (param: any) => {
   updateCount()
   nextTick(() => {
     dataMap.isStop = false
-    dataMap.reportMode === '1' ? reportRef.value?.searchClick(param) : pureReportRef.value?.searchClick(param)
+    if (dataMap.reportMode === '1') {
+      reportRef.value?.searchClick(param)
+    } else if (dataMap.reportMode === '2') {
+      pureReportRef.value?.searchClick(param)
+    } else if (dataMap.reportMode === '3') {
+      weekReportRef.value?.searchClick(param)
+    }
   })
 }
 
@@ -122,7 +142,13 @@ const stopBtnClick = () => {
 
 //重新生成
 const resetBtnClick = () => {
-  dataMap.reportMode === '1' ? reportRef.value?.reset() : pureReportRef.value?.reset()
+  if (dataMap.reportMode === '1') {
+    reportRef.value?.reset()
+  } else if (dataMap.reportMode === '2') {
+    pureReportRef.value?.reset()
+  } else if (dataMap.reportMode === '3') {
+    weekReportRef.value?.reset()
+  }
   searchRef.value?.getCountClick(dataMap.keyWord)
 }
 
@@ -167,7 +193,14 @@ const downloadClick = async () => {
 
 // 保存报告
 const saveOldReportClick = () => {
-  const content = dataMap.reportMode === '1' ? reportRef.value?.dataMap : pureReportRef.value?.dataMap
+  let content = ''
+  if (dataMap.reportMode === '1') {
+    content = reportRef.value?.dataMap
+  } else if (dataMap.reportMode === '2') {
+    content = pureReportRef.value?.dataMap
+  } else if (dataMap.reportMode === '3') {
+    content = weekReportRef.value?.dataMap
+  }
   const param = {
     title: dataMap.keyWord,
     content: JSON.stringify(content),

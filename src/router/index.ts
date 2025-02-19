@@ -25,6 +25,8 @@ const routes: Array<RouteRecordRaw> = [
 
   { path: '/purePdf', name: 'PurePdf', component: () => import('@/views/pdf/PurePdf.vue') },
 
+  { path: '/weekPdf', name: 'WeekPdf', component: () => import('@/views/pdf/WeekPdf.vue') },
+
   { path: '/agreement', name: 'Agreement', component: () => import('@/views/agreement/index.vue') },
 ]
 
@@ -33,7 +35,7 @@ const router = createRouter({
   routes,
 })
 
-const white = ['/aiReport', '/pdf', '/purePdf', '/agreement']
+const white = ['/aiReport', '/pdf', '/purePdf', '/weekPdf', '/agreement']
 let isFirst = true
 router.beforeEach((to, from, next) => {
   if (isFirst && isMobile()) {

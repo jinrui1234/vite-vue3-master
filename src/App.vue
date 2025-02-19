@@ -27,7 +27,7 @@ const dataMap = reactive({
 })
 
 const noShow = computed(() => {
-  return ['Pdf', 'PurePdf'].includes(route.name) && !Number(route.query?.isHistory)
+  return ['Pdf', 'PurePdf', 'WeekPdf'].includes(route.name) && !Number(route.query?.isHistory)
 })
 
 const getShowNav = () => {

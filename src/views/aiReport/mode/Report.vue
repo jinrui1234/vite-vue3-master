@@ -282,9 +282,8 @@ const getReportPrompt = async ({ type, content = '', data = '', regenerate = fal
     instruction,
     previous_report,
   }
-  const flag = type === 'shengchenganli' ? true : false
   try {
-    const response = await getReportPromptAjax(param, flag)
+    const response = await getReportPromptAjax(param)
     if (!response.body) return
     const reader = response.body.getReader()
     const decoder = new TextDecoder()

@@ -77,7 +77,7 @@
     </div>
 
     <!-- 下载 -->
-    <div class="operate-wrap" v-if="Number(isHistory) && !dataMap.loading">
+    <div class="operate-wrap" v-if="!modeId && Number(isHistory) && !dataMap.loading">
       <div class="stop-btn" v-if="dataMap.downloadLoading">
         <img class="download-icon" src="@/assets/img/report/download-icon.webp" alt="" />
         <span class="download">下载中</span>
@@ -92,10 +92,11 @@
 <script setup lang="ts">
 import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import { marked } from 'marked'
-import { getOldReportDetailAjax } from '@/api/history'
 import { useRoute, useRouter } from 'vue-router'
+import { getOldReportDetailAjax } from '@/api/history'
 import { Message } from '@/utils/message'
 import { getHost } from '@/utils/util'
+import { PDF_OBJ } from '@/views/aiReport/config'
 import { useWatermark } from '@/utils/waterMark'
 import { pdfDownloadAjax } from '@/api/home'
 import { getCurveDateClick } from '@/views/aiReport/ajax.js'
@@ -113,7 +114,7 @@ import ChartItem from '@/views/aiReport/component/ChartItem.vue'
 import Empty from '@/views/aiReport/component/Empty.vue'
 
 const { setWatermark, clearWatermark } = useWatermark()
-const { id, isHistory } = useRoute()?.query || {}
+const { id, isHistory, modeId } = useRoute()?.query || {}
 const router = useRouter()
 
 const dataMap = reactive({
@@ -162,6 +163,11 @@ const dataMap = reactive({
 
 // 获取历史详情
 const getReportDetail = () => {
+  if (modeId) {
+    const obj = PDF_OBJ[modeId]?.find((el: any) => el.id === id)?.content
+    if (obj) setDataMap(obj)
+    return
+  }
   dataMap.loading = true
   getOldReportDetailAjax(id, isHistory)
     .then((res: any) => {
