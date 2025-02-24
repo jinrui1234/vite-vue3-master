@@ -41,6 +41,7 @@
 import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { Message } from '@/utils/message'
+import { arrayUnique } from '@/utils/util'
 import { getHotListAjax, getHistoryListAjax } from '@/api/home'
 
 import Empty from '@/component/Empty.vue'
@@ -117,14 +118,6 @@ const initTime = () => {
   }
 }
 
-// 数据去重
-const handleFilterData = (list: any) => {
-  if (!list?.length) return []
-  return list?.filter((el: any, index: number) => {
-    return list?.findIndex((item: any) => item.title === el.title) === index
-  })
-}
-
 const init = (mode?: string, params?: object) => {
   if (dataMap.isFirstInit) {
     dataMap.loading = true
@@ -132,20 +125,24 @@ const init = (mode?: string, params?: object) => {
   }
   if (isHistoryTab()) {
     // 记录历史请求参数,分页请求时用
-    if (dataMap.mode !== mode) dataMap.mode = mode
-    if (JSON.stringify(dataMap.params) !== JSON.stringify(params)) {
-      dataMap.params = params
-    }
+    dataMap.mode = mode
+    dataMap.params = params
+    const isPingshanSource = dataMap.sourceId === 'pingshan'
     getHistoryListAjax(dataMap.sourceId, mode, {
       page: dataMap.page,
-      limit: 20,
+      limit: isPingshanSource ? 999 : 20,
       ...params,
     })
       .then((res: any) => {
         const { code, data, msg } = res || {}
         if (code == 0) {
-          dataMap.list = data?.list || []
-          dataMap.total = data.count
+          if (isPingshanSource) {
+            dataMap.list = arrayUnique(data.list, 'title')
+            dataMap.total = 0
+          } else {
+            dataMap.list = data?.list ?? []
+            dataMap.total = data.count
+          }
         } else {
           Message('error', msg)
         }
@@ -162,7 +159,7 @@ const init = (mode?: string, params?: object) => {
         const { code, data, msg } = res || {}
         if (code == 0) {
           if (dataMap.sourceId === 'pingshan') {
-            dataMap.list = handleFilterData(data.list)
+            dataMap.list = arrayUnique(data.list, 'title')
             return
           }
           dataMap.list = data?.list || []

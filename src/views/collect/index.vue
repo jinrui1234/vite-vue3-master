@@ -21,6 +21,7 @@ import { reactive, onMounted } from 'vue'
 import { Message } from '@/utils/message'
 import { getHotListAjax } from '@/api/home.ts'
 import { SOURCE_LIST } from '@/views/list/config'
+import { arrayUnique } from '@/utils/util'
 
 import CollectHead from './component/CollectHead.vue'
 import CollectItem from './component/CollectItem.vue'
@@ -28,7 +29,6 @@ import CollectItem from './component/CollectItem.vue'
 const dataMap = reactive({
   list: SOURCE_LIST,
 
-  pageSize: 10,
   loading: true,
 })
 
@@ -36,10 +36,16 @@ const dataMap = reactive({
 const getList = async () => {
   for (const el of dataMap.list) {
     try {
-      const res: any = await getHotListAjax(el.source, dataMap.pageSize)
+      const isPingshanSource = el.source === 'pingshan'
+      const pageSize = isPingshanSource ? 100 : 10
+      const res: any = await getHotListAjax(el.source, pageSize)
       const { code, data, msg } = res || {}
       if (code === 0) {
-        el.list = data.list
+        if (isPingshanSource) {
+          el.list = arrayUnique(data.list, 'title').slice(0, 10)
+        } else {
+          el.list = data.list
+        }
       } else {
         Message('error', msg)
       }

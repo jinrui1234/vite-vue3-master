@@ -193,3 +193,11 @@ export const delayTimeClick = () => {
     }, 25)
   })
 }
+
+// 数据去重
+export const arrayUnique = (list: any, prop: string) => {
+  if (!list?.length) return []
+  return list?.filter((el: any, index: number) => {
+    return list?.findIndex((item: any) => item[prop] === el[prop]) === index
+  })
+}
