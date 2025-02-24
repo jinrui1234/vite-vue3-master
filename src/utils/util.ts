@@ -154,16 +154,6 @@ export const isLink = (str: string) => {
   return pattern.test(str)
 }
 
-// 判断是否为移动端
-export const isMobile = () => {
-  const userAgentInfo = navigator.userAgent
-  const mobileAgents = ['Android', 'iPhone', 'SymbianOS', 'Windows Phone', 'iPad', 'iPod']
-  const mobileFlag = mobileAgents.some((mobileAgent) => {
-    return userAgentInfo.indexOf(mobileAgent) > 0
-  })
-  return mobileFlag
-}
-
 /**
  * 删除字符串中的换行符并将其转换为可见的换行符表示
  * 此函数旨在处理字符串输入，移除其中的换行符（包括Unix和Windows系统中的换行符），

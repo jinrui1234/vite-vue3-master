@@ -4,7 +4,7 @@
   "protocol": "sftp",
   "port": 22,
   "username": "root",
-  "remotePath": "/mnt/service/html/wanxiang",
+  "remotePath": "/mnt/service/html/pingshan",
   "uploadOnSave": false,
   "useTempFile": false,
   "openSsh": false
@@ -16,7 +16,7 @@
   "protocol": "sftp",
   "port": 22,
   "username": "root",
-  "remotePath": "/mnt/service/html/wanxiang",
+  "remotePath": "/mnt/service/html/pingshan",
   "uploadOnSave": false,
   "useTempFile": false,
   "openSsh": false

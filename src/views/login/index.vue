@@ -4,7 +4,7 @@
       <div class="login-container">
         <div class="title-wrap">
           <div class="main-title">欢迎登录</div>
-          <div class="sub-title">智云万象·舆情分析研判平台</div>
+          <div class="sub-title">舆情分析研判平台</div>
         </div>
         <el-form :model="loginForm" :rules="loginRules" ref="loginFormRef">
           <el-form-item prop="username">
@@ -23,7 +23,7 @@
           <div class="rule-wrap">
             <el-checkbox v-model="dataMap.isProtocol" />
             <div class="text">
-              已阅读并同意智云万象·舆情分析研判平台帐号 <span class="tip" @click="jumpPage('0')">用户协议</span> 和
+              已阅读并同意舆情分析研判平台帐号 <span class="tip" @click="jumpPage('0')">用户协议</span> 和
               <span class="tip" @click="jumpPage('1')">隐私政策</span>
             </div>
           </div>
