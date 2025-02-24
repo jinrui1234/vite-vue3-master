@@ -40,7 +40,7 @@
         <span>停止生成</span>
       </div>
       <!-- 重新生成 -->
-      <div class="stop-btn" v-else @click="resetBtnClick">
+      <div class="stop-btn" v-if="dataMap.isStop && !dataMap.loading" @click="resetBtnClick">
         <img src="@/assets/img/report/reset-icon.png" alt="" />
         <span>重新生成</span>
       </div>
@@ -140,6 +140,12 @@ const stopBtnClick = () => {
   dataMap.loading = false
 }
 
+// 状态设置
+const statusOperateClick = (isStop: any, loading: any) => {
+  if (isStop !== 'undefined') dataMap.isStop = isStop
+  if (loading !== 'undefined') dataMap.loading = loading
+}
+
 //重新生成
 const resetBtnClick = () => {
   if (dataMap.reportMode === '1') {
@@ -150,12 +156,6 @@ const resetBtnClick = () => {
     weekReportRef.value?.reset()
   }
   searchRef.value?.getCountClick(dataMap.keyWord)
-}
-
-// 状态设置
-const statusOperateClick = (isStop: any, loading: any) => {
-  if (isStop !== 'undefined') dataMap.isStop = isStop
-  if (loading !== 'undefined') dataMap.loading = loading
 }
 
 //下载
