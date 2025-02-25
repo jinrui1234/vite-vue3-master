@@ -1,6 +1,6 @@
 <template>
   <div class="left-nav-container">
-    <img class="logo-icon" src="../assets/img/report/logo-icon.svg" @click="jumpPage('AiReport')" />
+    <img class="logo-icon" src="../assets/img/report/logo-icon-v2.svg" @click="jumpPage('AiReport')" />
 
     <div class="tool-wrap">
       <div
@@ -184,10 +184,14 @@ watch(
   z-index: 1;
 }
 
-.logo-icon,
+.logo-icon {
+  width: 48px;
+  cursor: pointer;
+}
+
 .login-icon {
   width: 45px;
-  // height: 45px;
+  height: 45px;
   cursor: pointer;
 }
 
