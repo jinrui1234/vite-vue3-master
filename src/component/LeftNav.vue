@@ -1,6 +1,6 @@
 <template>
   <div class="left-nav-container">
-    <img class="logo-icon" src="../assets/img/report/logo-icon.png" @click="jumpPage('AiReport')" />
+    <img class="logo-icon" src="../assets/img/report/logo-icon.svg" @click="jumpPage('AiReport')" />
 
     <div class="tool-wrap">
       <div
