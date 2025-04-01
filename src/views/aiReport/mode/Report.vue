@@ -92,7 +92,7 @@
 import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import { marked } from 'marked'
 import { useWatermark } from '@/utils/waterMark'
-import { deleteLastChar } from '@/utils/util'
+import { deleteLastChar, removeLineSpace } from '@/utils/util'
 import { PROMPT_PROP, PROMPT_WHITE_TYPE } from '../config'
 import { getCurveDateClick, getReportResultClick, getCaseListClick, getFileListClick, getArticleDateClick } from '@/views/aiReport/ajax.js'
 import { getReportPromptAjax } from '@/api/home'
@@ -298,7 +298,7 @@ const getReportPrompt = async ({ type, content = '', data = '', regenerate = fal
         if (done) {
           finished = true
           if (PROMPT_WHITE_TYPE.includes(param.type)) {
-            dataMap[PROMPT_PROP[type]] = promptText
+            dataMap[PROMPT_PROP[type]] = removeLineSpace(promptText)
           } else {
             dataMap[PROMPT_PROP[type]] = deleteLastChar(outText)
           }
@@ -420,6 +420,7 @@ defineExpose({
 
   :deep(h5) {
     margin: 4px 0;
+    font-size: 15px;
   }
 
   :deep(ol) {

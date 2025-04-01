@@ -201,3 +201,8 @@ export const arrayUnique = (list: any, prop: string) => {
     return list?.findIndex((item: any) => item[prop] === el[prop]) === index
   })
 }
+
+// 删除空格、换行符
+export const removeLineSpace = (value: string) => {
+  return value?.replace(/\s+/g, '')
+}

@@ -237,6 +237,7 @@ const updateCount = () => {
 
 // 添加定时器
 const addIntervalClick = (node: any) => {
+  if (timer.value) return // 避免重复启动定时器
   timer.value = setInterval(() => {
     node.scrollTop = node?.scrollHeight
   }, 500)
@@ -256,21 +257,28 @@ const wheelEvent = (e: any, node: any) => {
   }
 }
 
+const removeEventClick = (node: any, type = false) => {
+  if (node) {
+    node.removeEventListener('wheel', (e: any) => wheelEvent(e, node))
+    if (type) node?.addEventListener('wheel', (e: any) => wheelEvent(e, node))
+  }
+}
+
 watch(
   () => dataMap.loading,
   (value) => {
     const node = document.getElementsByClassName('content')?.[0]
-    if (value) {
+    if (value && node) {
+      removeEventClick(node, true)
       addIntervalClick(node)
-      node?.addEventListener('wheel', (e) => wheelEvent(e, node))
     } else {
+      removeEventClick(node)
       if (timer.value) {
         setTimeout(() => {
           clearInterval(timer.value)
           timer.value = null
         }, 600)
       }
-      node?.removeEventListener('wheel', (e) => wheelEvent(e, node))
     }
   }
 )

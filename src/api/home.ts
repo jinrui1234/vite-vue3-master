@@ -1,5 +1,6 @@
 import request from '@/api/index'
 import axios from 'axios'
+import useUserStore from '@/store/user'
 
 // 获取实时数据列表
 export function getHotListAjax(source: string, num = 9999) {
@@ -154,10 +155,15 @@ export function pdfDownloadAjax(param: any) {
 
 // 获取大模型流式文本
 export function getReportPromptAjax(param: any) {
+  const userStore = useUserStore()
   const url = import.meta.env.VITE_PROMPT_URL
+  const data = {
+    ...param,
+    model_type: userStore.promptId,
+  }
   return fetch(url, {
     method: 'post',
     headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify(param),
+    body: JSON.stringify(data),
   })
 }

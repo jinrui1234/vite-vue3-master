@@ -4,6 +4,7 @@ const useUserStore = defineStore('user', {
   persist: true,
   state: () => ({
     userInfo: {},
+    promptId: 'ernie_4_8k', // 模型基座id
   }),
   getters: {
     // double: (state) => state.count * 2,
@@ -15,6 +16,9 @@ const useUserStore = defineStore('user', {
         role: info?.role,
         user_id: info?.user_id,
       }
+    },
+    setPromptId(id: string) {
+      this.promptId = id
     },
     resetUserInfo() {
       this.userInfo = {}

@@ -51,7 +51,7 @@ import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import { marked } from 'marked'
 import { useWatermark } from '@/utils/waterMark'
 import { PROMPT_PROP } from '../config'
-import { deleteLastChar } from '@/utils/util'
+import { deleteLastChar, removeLineSpace } from '@/utils/util'
 import { getReportPromptAjax } from '@/api/home'
 
 import LabelWrap from '../component/LabelWrap.vue'
@@ -182,7 +182,7 @@ const getReportPrompt = async ({ type, regenerate = false, instruction = '', pre
           promptText = promptText + newText
 
           if (param.type === 'fengxiandengji') {
-            dataMap[PROMPT_PROP[type]] = promptText
+            dataMap[PROMPT_PROP[type]] = removeLineSpace(promptText)
           } else {
             for (let i = num; i < promptText.length; i++) {
               outText = deleteLastChar(outText) + promptText.charAt(i) + '|'
@@ -288,6 +288,7 @@ defineExpose({
 
   :deep(h5) {
     margin: 4px 0;
+    font-size: 15px;
   }
 
   :deep(ol) {

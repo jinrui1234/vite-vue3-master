@@ -243,6 +243,7 @@ onBeforeUnmount(() => {
 
   :deep(h5) {
     margin: 4px 0;
+    font-size: 15px;
   }
 
   :deep(ol) {

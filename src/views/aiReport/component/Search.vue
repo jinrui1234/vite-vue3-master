@@ -4,13 +4,16 @@
       <img class="robot-icon" src="@/assets/img/report/robot-icon.png" />
     </div>
     <div class="right-wrap">
+      <div class="tool-wrap">
+        <PromptList />
+      </div>
       <el-input
         type="textarea"
         placeholder="请输入您关注的舆情主题或者事件描述，可以输入文本、链接"
         v-model="dataMap.textareaValue"
         @keydown="handleEnterKey"
       />
-      <div class="btn" @click="() => getCountClick()">
+      <div class="submit-btn" @click="() => getCountClick()">
         <img src="@/assets/img/report/submit-icon.png" alt="" />
         <span>提交</span>
       </div>
@@ -32,6 +35,7 @@ import { getReportPromptAjax } from '@/api/home'
 
 import ModeList from './ModeList.vue'
 import PdfList from './PdfList.vue'
+import PromptList from './PromptList.vue'
 const emit = defineEmits(['submit', 'start'])
 defineProps({
   stopStatus: {
@@ -42,7 +46,7 @@ defineProps({
 
 const dataMap = reactive({
   textareaValue: '',
-  currentMode: 'yqfenxi', //模式
+  currentMode: 'yqfenxi', //报告模版
 })
 
 // 模式切换
@@ -214,7 +218,7 @@ defineExpose({
 <style scoped lang="less">
 .search-wrap {
   width: 100%;
-  height: 135px;
+  height: 138px;
   margin-top: 20px;
   border-radius: 12px;
   box-shadow: 0 3px 16px 0 rgb(0 0 0 / 10%);
@@ -238,17 +242,21 @@ defineExpose({
 }
 
 .right-wrap {
-  position: relative;
   flex: 1;
   background: #fff;
   border-top-right-radius: 12px;
   border-bottom-right-radius: 12px;
-  &::before {
-    content: '';
+  position: relative;
+
+  .tool-wrap {
     width: 100%;
-    height: 32px;
+    height: 35px;
+    padding: 0px 12px;
     border-bottom: 1px solid #d8d8d8;
-    display: block;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
 
   :deep(.el-textarea__inner) {
@@ -260,7 +268,7 @@ defineExpose({
     box-shadow: none;
   }
 
-  .btn {
+  .submit-btn {
     position: absolute;
     right: 16px;
     bottom: 10px;

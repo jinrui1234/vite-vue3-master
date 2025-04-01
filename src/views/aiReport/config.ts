@@ -24,6 +24,34 @@ export const MODE_LIST = [
   },
 ]
 
+// 模型列表
+export const PROMPT_LIST = [
+  {
+    id: 'deepseekv3',
+    name: 'DeepSeek+舆情垂直大模型',
+    icon: 'ds-icon',
+    style: 'width:20px;height:20px',
+  },
+  {
+    id: 'ernie_4_8k',
+    name: '文心一言+舆情垂直大模型',
+    icon: 'wenxin-icon',
+    style: 'width:16px;height:16px;margin-right:2px',
+  },
+  {
+    id: 'qwen2.5_max',
+    name: '通义千问+舆情垂直大模型',
+    icon: 'tongyi-icon',
+    style: 'width:19px;height:19px;margin-right:0.5px;margin-left:-1.5px',
+  },
+  {
+    id: 'doubao1.5_pro',
+    name: '豆包+舆情垂直大模型',
+    icon: 'doubao-icon',
+    style: 'width:16px;height:16px;margin-right:0.5px;margin-left:1px',
+  },
+]
+
 // 模型对参
 export const PROMPT_PROP = {
   shijiangaishu: 'summaryPrompt',
@@ -103,6 +131,7 @@ export const SOURCE_ZH = {
   sina: '新浪新闻',
   pszy: '头条号坪山之眼',
   dyxc: '头条号第一现场',
+  kuaishou: '快手',
 }
 
 // 模型type白名单
