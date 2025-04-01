@@ -57,8 +57,8 @@ const transformToUrl = (url: string, id?: string) => {
       font-family: Microsoft YaHei;
       font-size: 15px;
       line-height: 22px;
-
       margin-left: 4px;
+      margin-top: 1px;
     }
   }
   .mode-item + .mode-item {
