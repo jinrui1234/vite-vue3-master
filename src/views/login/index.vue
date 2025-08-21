@@ -6,10 +6,12 @@
           <div class="main-title">欢迎登录</div>
           <div class="sub-title">智云万象·舆情分析研判平台</div>
         </div>
+
+        <!-- 账号密码 -->
         <el-form :model="loginForm" :rules="loginRules" ref="loginFormRef">
           <el-form-item prop="username">
             <img src="../../assets/img/login/user-icon.png" alt="" />
-            <el-input v-model="loginForm.username" placeholder="用户名" />
+            <el-input v-model="loginForm.username" placeholder="账号" />
           </el-form-item>
           <el-form-item prop="password">
             <img src="../../assets/img/login/lock-icon.png" alt="" />
@@ -20,6 +22,16 @@
 
           <el-button type="primary" :disabled="!dataMap.isProtocol" :dark="!dataMap.isProtocol" @click="submitHandle">登录</el-button>
 
+          <!-- 注册 -->
+          <div class="register-wrap">
+            <span @click="registerClick">立即注册</span>
+            <div class="split-line"></div>
+            <el-tooltip placement="right" content="Tel: 135-2263-8363">
+              <span>联系我们</span>
+            </el-tooltip>
+          </div>
+
+          <!-- 隐私协议 -->
           <div class="rule-wrap">
             <el-checkbox v-model="dataMap.isProtocol" />
             <div class="text">
@@ -62,7 +74,7 @@ const loginForm = reactive({
   password: '',
 })
 const loginRules = {
-  username: [{ required: true, trigger: 'change', message: '请输入用户名' }],
+  username: [{ required: true, trigger: 'change', message: '请输入账号' }],
   password: [{ required: true, trigger: 'change', message: '请输入密码' }],
 }
 
@@ -72,8 +84,8 @@ const passwordShowClick = () => {
 }
 
 // 关闭
-const handleClose = () => {
-  emit('close')
+const handleClose = (type = 'close') => {
+  emit('close', type)
 }
 
 // 登陆
@@ -93,7 +105,7 @@ const submitHandle = () => {
             setStorage('token', ticket, 0)
             setStorage('refresh_token', refresh_ticket, 1000 * 3600 * 24 * 29)
             userStore.setUserInfo(data)
-            emit('close')
+            handleClose()
             Message('success', '登录成功')
             if (route.name !== 'AiReport') {
               window.location?.reload()
@@ -107,6 +119,11 @@ const submitHandle = () => {
         })
     }
   })
+}
+
+// 注册
+const registerClick = () => {
+  handleClose('register')
 }
 
 const jumpPage = (type: string) => {
@@ -163,7 +180,7 @@ watch(
   height: 18px;
   display: flex;
   align-items: flex-start;
-  margin-top: 35px;
+  margin-top: 20px;
   padding: 0px 8px;
   :deep(.el-checkbox) {
     width: 16px;
@@ -200,7 +217,7 @@ watch(
     height: 32px;
     border-radius: 32px;
     // background: #409eff;
-    margin-top: 20px;
+    margin-top: 10px;
   }
 }
 
@@ -231,6 +248,26 @@ watch(
         -webkit-box-shadow: 0 0 0 1000px #f2f4f7 inset;
       }
     }
+  }
+}
+
+.register-wrap {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .split-line {
+    margin: 0 10px;
+    height: 12px;
+    width: 1px;
+    background-color: #b9b2b2;
+  }
+
+  span {
+    cursor: pointer;
+    color: #409eff;
+    font-size: 14px;
   }
 }
 </style>

@@ -13,8 +13,10 @@
     "prepare": "husky install"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
     "@vitejs/plugin-vue-jsx": "^3.0.2",
     "@vueuse/core": "^10.4.1",
+    "ali-oss": "^6.23.0",
     "axios": "^1.5.0",
     "crypto-js": "^4.2.0",
     "echarts": "^5.5.1",

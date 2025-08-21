@@ -22,6 +22,17 @@
             <img src="../assets/img/login/name-icon.png" />
             <div class="text">{{ account }}</div>
           </div>
+          <!-- 修改密码 -->
+          <div class="info-item split-line" @click="emit('reset')">
+            <img src="../assets/img/login/reset-password-icon.png" />
+            <div class="text">修改密码</div>
+          </div>
+          <!-- 申请列表 -->
+          <div v-if="role === 1" class="info-item split-line" @click="emit('apply')">
+            <img src="../assets/img/login/list-icon.png" />
+            <div class="text">申请列表</div>
+          </div>
+          <!-- 注销 -->
           <div class="info-item split-line" @click="loginOutClick">
             <img src="../assets/img/login/login-icon.png" />
             <div class="text">退出</div>
@@ -81,13 +92,17 @@ const toolList = [
 const router = useRouter()
 const route = useRoute()
 
-const emit = defineEmits(['login'])
+const emit = defineEmits(['login', 'reset', 'apply'])
 const dataMap = reactive({
   currentTool: '',
 })
 
 const account = computed(() => {
   return userStore.userInfo?.name
+})
+
+const role = computed(() => {
+  return userStore.userInfo?.role
 })
 
 const isLogin = computed(() => {

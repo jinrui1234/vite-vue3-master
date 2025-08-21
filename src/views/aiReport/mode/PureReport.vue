@@ -50,7 +50,7 @@
 import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import { marked } from 'marked'
 import { useWatermark } from '@/utils/waterMark'
-import { PROMPT_PROP } from '../config'
+import { PROMPT_PROP, PROMPT_WHITE_TYPE } from '../config'
 import { deleteLastChar, removeLineSpace } from '@/utils/util'
 import { getReportPromptAjax } from '@/api/home'
 
@@ -172,7 +172,9 @@ const getReportPrompt = async ({ type, regenerate = false, instruction = '', pre
         const { done, value } = await reader.read()
         if (done) {
           finished = true
-          if (param.type !== 'fengxiandengji') {
+          if (PROMPT_WHITE_TYPE.includes(param.type)) {
+            dataMap[PROMPT_PROP[type]] = removeLineSpace(promptText)
+          } else {
             dataMap[PROMPT_PROP[type]] = deleteLastChar(outText)
           }
         } else {
@@ -181,9 +183,7 @@ const getReportPrompt = async ({ type, regenerate = false, instruction = '', pre
           const num = promptText?.length
           promptText = promptText + newText
 
-          if (param.type === 'fengxiandengji') {
-            dataMap[PROMPT_PROP[type]] = removeLineSpace(promptText)
-          } else {
+          if (!PROMPT_WHITE_TYPE.includes(param.type)) {
             for (let i = num; i < promptText.length; i++) {
               outText = deleteLastChar(outText) + promptText.charAt(i) + '|'
               dataMap[PROMPT_PROP[type]] = outText
